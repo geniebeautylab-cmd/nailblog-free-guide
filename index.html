@@ -173,7 +173,7 @@ small.dim{color:var(--muted)}
 
   <section class="card" id="s3">
     <h2><span class="stepnum">3</span> 마스터 프롬프트 붙여넣기 <span style="font-size:14px;font-weight:400;color:var(--muted)">(핵심!)</span></h2>
-    <p class="lead">코드를 내려받지 않습니다. 대신 아래 프롬프트를 <b>Claude Code 계획모드</b>에 붙여넣으면, AI가 프로그램 전체를 처음부터 만들어 줍니다. 이번에 겪은 버그들(글자크기·₩n·사진중복·공개범위 사고 등)을 미리 막는 "품질 스펙"이 들어 있어요.</p>
+    <p class="lead">코드를 내려받지 않습니다. 대신 아래 프롬프트를 <b>Claude Code 계획모드</b>에 붙여넣으면, AI가 프로그램 전체를 처음부터 만들어 줍니다.</p>
     <div class="warn">계획모드 켜는 법: Claude Code 안에서 <b>Shift+Tab</b>을 눌러 "plan mode"로 바꾼 뒤 프롬프트를 붙여넣고 Enter.</div>
     <button class="big-copy" id="promptBox">
       <span class="lbl">전체 복사</span>
@@ -188,15 +188,6 @@ small.dim{color:var(--muted)}
 - Node.js + Express 로컬 서버, 대시보드는 정적 HTML/JS.
 - 글 생성 AI: @anthropic-ai/claude-agent-sdk 사용. 반드시 내 Claude 구독으로 인증(CLI 로그인된 ~/.claude 또는 CLAUDE_CODE_OAUTH_TOKEN). ANTHROPIC_API_KEY는 절대 쓰지 마. 코드나 환경에서 이 키를 발견하면 지우고 시작해(요금이 API로 따로 청구되는 것 방지).
 - 네이버 발행: Playwright(헤디드 크롬)로 스마트에디터 ONE 자동 입력. 로그인 세션은 .auth/naver.json에 저장해 재사용. Playwright 없으면 설치.
-
-[반드시 지킬 품질 스펙 — 이게 핵심이야]
-1. 본문 전체 글자 크기 15pt 고정(인트로 포함, 크기 섞지 말 것).
-2. 한 문장 = 한 줄. 모바일에서 단어가 잘리지 않게 어절(띄어쓰기) 단위로 줄바꿈(약 18자 기준).
-3. 리터럴 \n 금지 — 줄바꿈은 진짜 개행으로 넣어(백슬래시+n 글자가 "₩n"으로 찍히는 버그 방지).
-4. 사진 중복 절대 금지 — 한 글 안에서도, 글과 글 사이에서도 같은 이미지 재사용 금지(네이버 유사문서 방지). 매번 새 이미지.
-5. 발행 공개범위 검증 — 발행 직전 원하는 공개범위 라디오가 실제로 선택됐는지 확인하고, 확인 안 되면 발행을 중단해. 네이버 공개설정 라디오는 name=open_type(비공개=#open_private, 전체공개=#open_public)이고 UI가 바뀔 수 있으니 selector를 selectors.json 한 곳에 모아둬.
-6. 첫 소제목 이전엔 인용구 블록을 쓰지 마(네이버 에디터에서 30px로 커지고 뒷 문단까지 커짐). 맨 앞 공감 문장은 일반 본문으로.
-7. 자동으로 붙는 출처 표기(— 뉴스/논문 등)는 생략해서 지저분하지 않게.
 
 [내가 정할 것 — 실행 전에 물어봐줘]
 - 내 블로그 ID, 관심 키워드/주제, 발행 시간, 하루 최대 글 수, 글의 독자(타깃)와 말투, CTA(어디로 유도할지: 링크/오픈채팅 등).
