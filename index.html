@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>네이버 블로그 자동화 · 무료판</title>
+<meta name="description" content="원장님이 직접 노트북에서 네이버 블로그 자동 발행을 만드는 무료 설치 가이드">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbf7f4; --card:#ffffff; --ink:#2a2320; --muted:#7a6e66; --line:#ece2db;
+  --rose:#d98a86; --rose-deep:#c26a66; --rose-soft:#fbe9e6; --gold:#b8894a;
+  --code-bg:#2b2622; --code-ink:#f4ede6; --shadow:0 10px 30px rgba(120,90,80,.10);
+  --ok:#3f8f6f;
+}
+:root:not([data-theme="light"]){}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#181310; --card:#221b17; --ink:#f2e9e3; --muted:#b6a89f; --line:#372c26;
+    --rose:#e79a95; --rose-deep:#f0aca7; --rose-soft:#3a2622; --gold:#d7a866;
+    --code-bg:#100c0a; --code-ink:#f4ede6; --shadow:0 12px 34px rgba(0,0,0,.45);
+    --ok:#65c39c;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#181310; --card:#221b17; --ink:#f2e9e3; --muted:#b6a89f; --line:#372c26;
+  --rose:#e79a95; --rose-deep:#f0aca7; --rose-soft:#3a2622; --gold:#d7a866;
+  --code-bg:#100c0a; --code-ink:#f4ede6; --shadow:0 12px 34px rgba(0,0,0,.45); --ok:#65c39c;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans KR",system-ui,-apple-system,sans-serif;line-height:1.75;
+  -webkit-font-smoothing:antialiased;}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px 100px}
+a{color:var(--rose-deep)}
+h1,h2,h3{font-family:"Noto Sans KR";line-height:1.35}
+.hero{padding:64px 0 34px;text-align:center}
+.badge{display:inline-block;background:var(--rose-soft);color:var(--rose-deep);
+  font-weight:700;font-size:13px;padding:7px 15px;border-radius:999px;letter-spacing:.02em}
+.hero h1{font-size:clamp(28px,6vw,44px);font-weight:900;margin:20px 0 12px;letter-spacing:-.02em}
+.hero p{color:var(--muted);font-size:17px;margin:0 auto;max-width:560px}
+.kicker{font-family:"Gowun Dodum";color:var(--gold);font-size:15px;margin-top:8px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:26px}
+.toc a{font-size:13px;text-decoration:none;color:var(--muted);border:1px solid var(--line);
+  padding:6px 12px;border-radius:999px;background:var(--card)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;
+  padding:26px 24px;margin:18px 0;box-shadow:var(--shadow)}
+.card h2{font-size:22px;margin:0 0 6px;display:flex;align-items:center;gap:12px}
+.stepnum{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:var(--rose);
+  color:#fff;font-weight:900;display:grid;place-items:center;font-size:16px}
+.lead{color:var(--muted);margin:2px 0 18px;font-size:15px}
+.note{background:var(--rose-soft);border-radius:14px;padding:14px 16px;font-size:14px;
+  color:var(--ink);margin:14px 0}
+.note b{color:var(--rose-deep)}
+.warn{border-left:4px solid var(--gold);background:transparent;border-radius:0 10px 10px 0;
+  padding:8px 14px;font-size:14px;color:var(--muted);margin:12px 0}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--rose);color:#fff;
+  text-decoration:none;font-weight:700;font-size:15px;padding:12px 20px;border-radius:12px;
+  border:none;cursor:pointer;transition:transform .08s ease,filter .15s ease}
+.btn:hover{filter:brightness(1.05)}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:var(--rose-deep);border:1.5px solid var(--rose)}
+.btn.gold{background:var(--gold)}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px}
+.code{position:relative;background:var(--code-bg);color:var(--code-ink);border-radius:12px;
+  padding:16px 16px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;
+  line-height:1.7;overflow-x:auto;margin:12px 0;white-space:pre}
+.code .copy{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.12);
+  color:#fff;border:none;border-radius:8px;padding:6px 12px;font-size:12px;cursor:pointer;font-weight:600}
+.code .copy:hover{background:rgba(255,255,255,.24)}
+.plat{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;
+  padding:4px;gap:4px;margin:8px 0 4px}
+.plat button{border:none;background:transparent;color:var(--muted);font-weight:700;font-size:14px;
+  padding:7px 18px;border-radius:999px;cursor:pointer}
+.plat button.on{background:var(--rose);color:#fff}
+.mac,.win{display:none}
+body[data-os="mac"] .mac{display:block}
+body[data-os="win"] .win{display:block}
+ul.check{list-style:none;padding:0;margin:10px 0}
+ul.check li{padding:6px 0 6px 30px;position:relative;font-size:15px}
+ul.check li::before{content:"✓";position:absolute;left:0;top:6px;color:var(--ok);font-weight:900}
+.big-copy{display:block;width:100%;text-align:left;background:var(--code-bg);color:var(--code-ink);
+  border:none;border-radius:14px;padding:18px 18px 18px;cursor:pointer;position:relative}
+.big-copy .lbl{position:absolute;top:12px;right:14px;font-size:12px;background:rgba(255,255,255,.14);
+  padding:6px 12px;border-radius:8px;font-weight:700}
+.big-copy pre{margin:0;white-space:pre-wrap;font-family:ui-monospace,Menlo,monospace;
+  font-size:12.5px;line-height:1.7;max-height:340px;overflow:auto}
+.foot{text-align:center;color:var(--muted);font-size:13px;margin-top:40px}
+.cta{background:linear-gradient(135deg,var(--rose),var(--rose-deep));color:#fff;text-align:center;
+  border:none}
+.cta h2{justify-content:center;color:#fff}
+.cta p{color:rgba(255,255,255,.92)}
+.cta .btn{background:#fff;color:var(--rose-deep)}
+.upsell{border:2px dashed var(--rose);background:var(--rose-soft)}
+.themetoggle{position:fixed;top:14px;right:14px;background:var(--card);border:1px solid var(--line);
+  border-radius:999px;width:40px;height:40px;cursor:pointer;font-size:18px;z-index:9;box-shadow:var(--shadow)}
+small.dim{color:var(--muted)}
+.divider{height:1px;background:var(--line);margin:26px 0}
+</style>
+</head>
+<body data-os="mac">
+<button class="themetoggle" id="themeToggle" title="라이트/다크">🌓</button>
+<div class="wrap">
+
+  <header class="hero">
+    <span class="badge">무료판 · FREE</span>
+    <h1>네이버 블로그 자동화<br>원장님도 직접 만들기</h1>
+    <p>매일 아침, 내 타깃 독자를 위한 글이 네이버 블로그에 자동으로 올라갑니다.<br>코드를 몰라도, 순서대로 버튼만 누르면 됩니다.</p>
+    <div class="kicker">— 지니뷰티랩 네일 아카데미</div>
+    <div class="toc">
+      <a href="#what">이게 뭔가요</a>
+      <a href="#ready">준비물</a>
+      <a href="#s1">STEP 1 · Node</a>
+      <a href="#s2">STEP 2 · Claude</a>
+      <a href="#s3">STEP 3 · 프롬프트</a>
+      <a href="#s4">STEP 4 · 실행</a>
+      <a href="#s5">STEP 5 · 발행</a>
+      <a href="#faq">문제해결</a>
+    </div>
+  </header>
+
+  <section class="card" id="what">
+    <h2>이게 뭔가요?</h2>
+    <p class="lead">터미널·코딩 경험이 없어도 괜찮습니다. AI(Claude)가 프로그램을 직접 만들어 주고, 원장님은 완성된 대시보드에서 버튼만 누릅니다.</p>
+    <ul class="check">
+      <li>매일 정해둔 시간에 내 관심 주제로 블로그 글 1건 자동 생성</li>
+      <li>네이버 스마트에디터에 자동 입력 → 원하면 자동 발행</li>
+      <li>모바일 가독성(15pt·한 문장 한 줄)·사진 중복 방지까지 반영</li>
+      <li>내 Claude 구독·내 네이버 계정으로만 작동 (요금 안 섞임)</li>
+    </ul>
+    <div class="warn">💡 솔직한 안내: "클릭 한 번에 전부 자동 설치"는 안 됩니다. 대신 <b>단계마다 버튼 하나</b> — 공식 설치 페이지를 열거나, 정확한 명령을 복사해 붙여넣는 방식으로 마찰을 최소화했어요. 처음 한 번만 30~40분이면 세팅이 끝납니다.</div>
+  </section>
+
+  <section class="card" id="ready">
+    <h2>준비물 <span style="font-size:14px;font-weight:400;color:var(--muted)">(전부 무료)</span></h2>
+    <ul class="check">
+      <li>노트북 (맥 또는 윈도우)</li>
+      <li>Claude 구독 (Pro 이상) — AI가 글을 씁니다</li>
+      <li>네이버 블로그 계정</li>
+      <li>(선택) Pexels 무료 API 키 — 스톡 이미지용</li>
+    </ul>
+    <div class="plat" role="tablist" aria-label="운영체제 선택">
+      <button id="btnMac" class="on" onclick="setOS('mac')">🍎 맥 (Mac)</button>
+      <button id="btnWin" onclick="setOS('win')">🪟 윈도우</button>
+    </div>
+    <p class="lead" style="margin-top:6px">아래 명령들은 선택한 운영체제에 맞춰 바뀝니다.</p>
+  </section>
+
+  <section class="card" id="s1">
+    <h2><span class="stepnum">1</span> Node.js 설치</h2>
+    <p class="lead">프로그램이 돌아가는 기본 엔진입니다. LTS(안정) 버전을 받으세요.</p>
+    <div class="btnrow">
+      <a class="btn" href="https://nodejs.org/ko/download" target="_blank" rel="noopener">Node.js 다운로드 열기 ↗</a>
+    </div>
+    <p class="lead">설치 후, 터미널에서 확인 (복사해서 붙여넣기):</p>
+    <div class="mac"><div class="code"><button class="copy" data-copy="node -v">복사</button>node -v</div></div>
+    <div class="win"><div class="code"><button class="copy" data-copy="node -v">복사</button>node -v</div></div>
+    <p class="lead"><b>터미널 여는 법</b> — <span class="mac">맥: Spotlight(⌘+Space)에 "터미널" 입력 → 실행.</span><span class="win">윈도우: 시작메뉴에 "PowerShell" 입력 → 실행.</span> 숫자(예: v20.x)가 나오면 성공.</p>
+  </section>
+
+  <section class="card" id="s2">
+    <h2><span class="stepnum">2</span> Claude Code 설치 & 구독 로그인</h2>
+    <p class="lead">AI가 프로그램을 만들고 매일 글을 써 주는 핵심입니다. 여기서 <b>내 Claude 구독으로 로그인</b>하면 됩니다. (API 키 필요 없음 — 별도 요금 안 나가요.)</p>
+    <div class="btnrow">
+      <a class="btn" href="https://www.claude.com/product/claude-code" target="_blank" rel="noopener">Claude Code 설치 페이지 ↗</a>
+    </div>
+    <p class="lead">설치 후 터미널에서 실행하고, 안내에 따라 브라우저로 로그인:</p>
+    <div class="code"><button class="copy" data-copy="claude">복사</button>claude</div>
+    <div class="note">⚠️ <b>가장 흔한 실패 지점</b>이 여기예요. "AI가 안 돌아간다" 싶으면 대부분 이 로그인이 안 된 겁니다. 브라우저 로그인 창이 뜨면 <b>내 Claude 계정으로 로그인</b>하세요.</div>
+  </section>
+
+  <section class="card" id="s3">
+    <h2><span class="stepnum">3</span> 마스터 프롬프트 붙여넣기 <span style="font-size:14px;font-weight:400;color:var(--muted)">(핵심!)</span></h2>
+    <p class="lead">코드를 내려받지 않습니다. 대신 아래 프롬프트를 <b>Claude Code 계획모드</b>에 붙여넣으면, AI가 프로그램 전체를 처음부터 만들어 줍니다. 이번에 겪은 버그들(글자크기·₩n·사진중복·공개범위 사고 등)을 미리 막는 "품질 스펙"이 들어 있어요.</p>
+    <div class="warn">계획모드 켜는 법: Claude Code 안에서 <b>Shift+Tab</b>을 눌러 "plan mode"로 바꾼 뒤 프롬프트를 붙여넣고 Enter.</div>
+    <button class="big-copy" id="promptBox">
+      <span class="lbl">전체 복사</span>
+      <pre id="promptText">너는 지금부터 "네이버 블로그 자동 발행 프로그램"을 내 노트북에 처음부터 만들어주는 개발자야. 아래 요구사항대로 계획을 세우고, 내가 승인하면 코드를 작성하고 실행해줘.
+
+[무엇을 만드는가]
+- 매일 정해진 시간에 내 관심 주제로 블로그 글을 1건 자동 생성해서 네이버 블로그에 발행하는 프로그램.
+- 로컬 대시보드(웹페이지)에서 글감찾기 → 초안확인 → 발행까지 누른다.
+- node-cron으로 매일 자동 발행(내 컴퓨터가 켜져 있을 때).
+
+[기술 스택]
+- Node.js + Express 로컬 서버, 대시보드는 정적 HTML/JS.
+- 글 생성 AI: @anthropic-ai/claude-agent-sdk 사용. 반드시 내 Claude 구독으로 인증(CLI 로그인된 ~/.claude 또는 CLAUDE_CODE_OAUTH_TOKEN). ANTHROPIC_API_KEY는 절대 쓰지 마. 코드나 환경에서 이 키를 발견하면 지우고 시작해(요금이 API로 따로 청구되는 것 방지).
+- 네이버 발행: Playwright(헤디드 크롬)로 스마트에디터 ONE 자동 입력. 로그인 세션은 .auth/naver.json에 저장해 재사용. Playwright 없으면 설치.
+
+[반드시 지킬 품질 스펙 — 이게 핵심이야]
+1. 본문 전체 글자 크기 15pt 고정(인트로 포함, 크기 섞지 말 것).
+2. 한 문장 = 한 줄. 모바일에서 단어가 잘리지 않게 어절(띄어쓰기) 단위로 줄바꿈(약 18자 기준).
+3. 리터럴 \n 금지 — 줄바꿈은 진짜 개행으로 넣어(백슬래시+n 글자가 "₩n"으로 찍히는 버그 방지).
+4. 사진 중복 절대 금지 — 한 글 안에서도, 글과 글 사이에서도 같은 이미지 재사용 금지(네이버 유사문서 방지). 매번 새 이미지.
+5. 발행 공개범위 검증 — 발행 직전 원하는 공개범위 라디오가 실제로 선택됐는지 확인하고, 확인 안 되면 발행을 중단해. 네이버 공개설정 라디오는 name=open_type(비공개=#open_private, 전체공개=#open_public)이고 UI가 바뀔 수 있으니 selector를 selectors.json 한 곳에 모아둬.
+6. 첫 소제목 이전엔 인용구 블록을 쓰지 마(네이버 에디터에서 30px로 커지고 뒷 문단까지 커짐). 맨 앞 공감 문장은 일반 본문으로.
+7. 자동으로 붙는 출처 표기(— 뉴스/논문 등)는 생략해서 지저분하지 않게.
+
+[내가 정할 것 — 실행 전에 물어봐줘]
+- 내 블로그 ID, 관심 키워드/주제, 발행 시간, 하루 최대 글 수, 글의 독자(타깃)와 말투, CTA(어디로 유도할지: 링크/오픈채팅 등).
+
+[마지막에]
+- 계획을 먼저 보여주고 내 승인을 받은 뒤 실행해. 다 만든 뒤엔 네가 이해한 내 의도를 요약해서 확인해줘.</pre>
+    </button>
+    <div class="note" style="border:2px solid var(--gold);background:var(--rose-soft)">⚠️ <b>꼭 바꾸세요!</b> 프롬프트를 그냥 붙여넣지 말고, 위 프롬프트 안의 <b>'내 관심 주제/키워드'</b>를 <b>반드시 원장님 업종·분야로 바꿔서</b> 넣으세요. (예: "네일 마케팅", "속눈썹 창업" 등) 안 바꾸면 원장님이 <b>원하는 주제의 글이 안 나와요.</b></div>
+    <p class="lead" style="margin-top:14px">AI가 계획을 보여주면 검토 후 승인하세요. 그러면 코드를 만들고 실행합니다. 중간에 <b>블로그 ID·관심 키워드·발행 시간·타깃 독자·CTA(유도 링크)</b>를 물어보면 원장님 것으로 답하면 됩니다.</p>
+    <div class="note" style="text-align:center">여기까지 벅차게 느껴지시나요? 😥 <a href="https://www.latpeed.com/products/x-GU8" target="_blank" rel="noopener"><b>유료판</b></a>은 <b>링크만 복붙</b>하면 알아서 세팅되고, <b>3주 코스</b>로 손님 부르는 콘텐츠까지 배워요.</div>
+  </section>
+
+  <section class="card" id="s4">
+    <h2><span class="stepnum">4</span> 터미널에서 실행</h2>
+    <p class="lead">프롬프트로 AI가 앱을 다 만들었으면, 이제 실행만 하면 돼요. 보통은 <b>Claude가 알아서 실행</b>해 줍니다. 혹시 안 떠 있으면, AI가 만든 <b>프로젝트 폴더</b>에서 터미널에 아래 3줄을 순서대로 붙여넣으세요.</p>
+    <div class="code"><button class="copy" data-copy="npm install">복사</button>npm install</div>
+    <div class="code"><button class="copy" data-copy="npm run setup">복사</button>npm run setup</div>
+    <div class="code"><button class="copy" data-copy="npm start">복사</button>npm start</div>
+    <div class="note">✅ <code>npm start</code>까지 하면 대시보드가 <code>http://localhost:3000</code> 에 떠요. (Claude가 이미 실행했다면 이 단계는 건너뛰어도 됩니다)</div>
+  </section>
+
+  <section class="card" id="s5">
+    <h2><span class="stepnum">5</span> 네이버 로그인 & 첫 발행</h2>
+    <p class="lead">AI가 만든 대시보드가 <code>http://localhost:3000</code> 에 뜹니다. 여기서:</p>
+    <ul class="check">
+      <li><b>네이버 로그인</b> 버튼 → 창이 열리면 직접 로그인 (세션이 저장돼 다음부턴 자동)</li>
+      <li>설정에서 <b>블로그 ID·키워드·발행 시간·하루 1건</b> 지정</li>
+      <li>글감찾기 → 초안확인 → 발행. <b>첫 발행은 꼭 "비공개"로</b> 테스트하세요</li>
+    </ul>
+    <div class="note">✅ 발행 전 AI에게 시킨 <b>공개범위 검증</b>이 켜져 있어, 비공개가 실제로 선택 안 되면 발행을 멈춥니다. (의도치 않은 전체공개 사고 방지)</div>
+    <div class="divider"></div>
+    <h3 style="margin:0 0 6px;font-size:17px">(선택) 이미지 고도화</h3>
+    <p class="lead">더 좋은 사진을 원하면 Pexels 무료 API 키를 발급받아 <code>.env</code>에 넣으세요. 없어도 기본 이미지로 작동합니다.</p>
+    <div class="btnrow"><a class="btn ghost" href="https://www.pexels.com/api/" target="_blank" rel="noopener">Pexels 무료 키 발급 ↗</a></div>
+  </section>
+
+  <section class="card" id="faq">
+    <h2>문제해결 FAQ</h2>
+    <p class="lead"><b>AI가 글을 안 써요</b> → STEP 2의 <code>claude</code> 로그인이 됐는지 확인. API 키를 넣지 마세요(구독 인증만 사용).</p>
+    <p class="lead"><b>네이버 창만 뜨고 멈춰요</b> → Playwright 브라우저가 설치됐는지 AI에게 "playwright chromium 설치해줘"라고 요청.</p>
+    <p class="lead"><b>비공개인데 공개로 나갔어요</b> → 네이버가 UI를 바꾼 경우. AI에게 "공개범위 라디오 selector를 다시 확인해서 selectors.json 고쳐줘"라고 요청.</p>
+    <p class="lead"><b>글자에 ₩n 이 찍혀요</b> → "줄바꿈을 리터럴 \n 말고 진짜 개행으로 정규화해줘"라고 요청.</p>
+  </section>
+
+  <section class="card" style="background:linear-gradient(135deg,#8a5a86,#c26a66);color:#fff;border:none;text-align:center">
+    <h2 style="justify-content:center;color:#fff">세팅하다가 포기하셨죠?</h2>
+    <p style="color:rgba(255,255,255,.95);font-size:16px">유료판에서는 <b>링크만 복사해서 붙여넣기</b> 하시면 알아서 세팅됩니다!<br>그냥 가이드만 드리는 게 아니라, <b>3주 코스</b>로 블로그·인스타를 세팅하고<br>그 콘텐츠가 진짜 <b>'우리 가게 예약'</b>으로 이어지게 만드는 법까지 배웁니다.<br>자동 발행에서 끝나지 않고, <b>손님이 찾아오는 채널</b>로 완성하세요.</p>
+    <div class="btnrow" style="justify-content:center;margin-top:18px">
+      <a class="btn" style="background:#fff;color:#8a5a86;font-size:17px;padding:15px 30px" href="https://www.latpeed.com/products/x-GU8" target="_blank" rel="noopener">👉 3주 실전판 보러가기</a>
+    </div>
+  </section>
+
+  <section class="card cta">
+    <h2>막히면 같이 잡아드려요</h2>
+    <p>8년차 뷰티샵 원장이 마케팅 방향부터 자동화 세팅까지 도와드립니다.<br>혼자 하기 막막하면 편하게 상담 남겨주세요 😊</p>
+    <div class="btnrow" style="justify-content:center"><a class="btn" href="https://open.kakao.com/o/sF4MG3vi" target="_blank" rel="noopener">카카오톡 상담 열기 ↗</a></div>
+  </section>
+
+  <p class="foot">© 지니뷰티랩 네일 아카데미 · 뷰티샵 AI 마케팅 자동화 · 무료판</p>
+</div>
+
+<script>
+// os toggle
+function setOS(os){document.body.dataset.os=os;
+  document.getElementById('btnMac').classList.toggle('on',os==='mac');
+  document.getElementById('btnWin').classList.toggle('on',os==='win');
+  try{localStorage.setItem('os',os)}catch(e){}}
+try{var o=localStorage.getItem('os');if(o)setOS(o)}catch(e){}
+// theme toggle
+(function(){var t=document.getElementById('themeToggle');
+  function cur(){var a=document.documentElement.getAttribute('data-theme');
+    if(a)return a; return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+  try{var s=localStorage.getItem('theme');if(s)document.documentElement.setAttribute('data-theme',s)}catch(e){}
+  t.onclick=function(){var n=cur()==='dark'?'light':'dark';
+    document.documentElement.setAttribute('data-theme',n);
+    try{localStorage.setItem('theme',n)}catch(e){}};})();
+// copy buttons
+document.querySelectorAll('.copy').forEach(function(b){
+  b.onclick=function(){navigator.clipboard.writeText(b.dataset.copy).then(function(){
+    var o=b.textContent;b.textContent='복사됨 ✓';setTimeout(function(){b.textContent=o},1400)})}});
+// master prompt — text lives in the HTML <pre>, copy reads from it (works even if this ran late)
+document.getElementById('promptBox').onclick=function(){
+  var t=document.getElementById('promptText').textContent;
+  navigator.clipboard.writeText(t).then(function(){
+    var l=document.querySelector('#promptBox .lbl');var o=l.textContent;
+    l.textContent='복사됨 ✓';setTimeout(function(){l.textContent=o},1600)})};
+</script>
+</body>
+</html>
